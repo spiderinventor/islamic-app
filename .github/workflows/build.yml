@@ -27,7 +27,11 @@ jobs:
       - name: Unzip and Build Debug APK
         run: |
           # Grab the latest .zip file in the repo automatically
-          ZIP_FILE=$(find . -maxdepth 1 -name "*.zip" | sort | tail -n 1)
+          if [ -f "noor-2027-01-02-latest.zip" ]; then
+            ZIP_FILE="noor-2027-01-02-latest.zip"
+          else
+            ZIP_FILE=$(find . -maxdepth 1 -name "*.zip" | sort -f | tail -n 1)
+          fi
           if [ -z "$ZIP_FILE" ]; then
             echo "No .zip file found in repo root!"
             exit 1
